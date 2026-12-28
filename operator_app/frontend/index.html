@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Based Smart Security System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="titlebar">
+  <span class="brand"><svg><use href="#i-shield"/></svg> CV Based Smart Security System</span>
+  <span class="user" id="userChip" hidden>Demo operator</span>
+  <span class="win"><button data-win="minimize" aria-label="Minimize">─</button><button data-win="maximize" aria-label="Maximize">□</button><button data-win="close" aria-label="Close">✕</button></span>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.500-2-8-6-8-11V5z"/><path d="M8.5 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 400 340">
+<defs>
+<radialGradient id="cHalo"><stop stop-color="#25282D"/><stop offset=".6" stop-color="#25282D" stop-opacity=".45"/><stop offset="1" stop-color="#25282D" stop-opacity="0"/></radialGradient>
+<linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#59606a"/><stop offset=".22" stop-color="#3b4048"/><stop offset=".7" stop-color="#25282D"/><stop offset="1" stop-color="#111315"/></linearGradient>
+<linearGradient id="cHood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#737a84"/><stop offset=".35" stop-color="#454a53"/><stop offset="1" stop-color="#25282D"/></linearGradient>
+<linearGradient id="cMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#545a63"/><stop offset=".5" stop-color="#2b2f35"/><stop offset="1" stop-color="#15171a"/></linearGradient>
+<radialGradient id="cGlass" cx=".4" cy=".35" r=".75"><stop stop-color="#3a2a33"/><stop offset=".45" stop-color="#15171d"/><stop offset="1" stop-color="#050607"/></radialGradient>
+<linearGradient id="cBeam" gradientUnits="userSpaceOnUse" x1="285" y1="170" x2="392" y2="188"><stop stop-color="#D52B38" stop-opacity=".22"/><stop offset="1" stop-color="#B51F2A" stop-opacity="0"/></linearGradient>
+<filter id="cSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="200" cy="170" rx="200" ry="170" fill="url(#cHalo)"/>
+<!-- coverage arcs and light -->
+<path d="M282 160L400 150V300L278 190Z" fill="url(#cBeam)"/>
+<g stroke="#A6A6A6" stroke-width=".8">
+<path d="M322 111A72 72 0 0 1 331 227" opacity=".3"/>
+<path d="M338 87A101 101 0 0 1 351 249" opacity=".18"/>
+<path d="M338 87l7-4M384 171h8M351 249l7 5" opacity=".35"/>
+<path d="M28 58V36H50M372 308V326H354" opacity=".3"/>
+</g>
+<!-- shadow on the wall -->
+<g filter="url(#cSoft)" fill="#08090a" opacity=".75"><rect x="100" y="142" width="200" height="82" rx="30" transform="rotate(12 200 180)"/><path d="M60 290H125Q180 290 180 220H155Q155 265 110 265H60Z"/></g>
+<!-- wall plate, cable and arm -->
+<rect x="34" y="220" width="28" height="94" rx="8" fill="url(#cMetal)" stroke="#656c76"/>
+<g fill="#111315" stroke="#80858d"><circle cx="48" cy="233" r="3.5"/><circle cx="48" cy="301" r="3.5"/></g>
+<path d="M60 286C100 312 150 296 140 246S105 180 108 150" stroke="#08090a" stroke-width="6"/>
+<path d="M60 264H112Q162 264 162 200" stroke="#656c76" stroke-width="25" stroke-linecap="butt"/>
+<path d="M60 264H112Q162 264 162 200" stroke="#2b2f35" stroke-width="22" stroke-linecap="butt"/>
+<path d="M62 257H110Q154 256 154 205" stroke="#59606a" stroke-width="3"/>
+<rect x="58" y="248" width="12" height="32" rx="4" fill="url(#cMetal)" stroke="#656c76"/>
+<!-- camera head -->
+<g transform="rotate(12 190 150)">
+<rect x="92" y="117" width="30" height="68" rx="13" fill="url(#cMetal)" stroke="#59606a"/>
+<path d="M108 112H284V190H122Q108 190 108 174Z" fill="url(#cBody)"/>
+<path d="M124 188H280" stroke="#B51F2A" stroke-opacity=".45" stroke-width="1.5"/>
+<path d="M138 114V189M250 114V189" stroke="#0b0c0e" stroke-width="2"/>
+<path d="M140.500 116V187M252.500 116V187" stroke="#656c76" stroke-opacity=".5"/>
+<path d="M116 137v34M123 137v34M130 137v34" stroke="#0e1012" stroke-width="2.500"/>
+<path d="M160 164H226" stroke="#111315" stroke-width="7"/><path d="M160 169H226" stroke="#59606a"/>
+<circle cx="236" cy="175" r="5" fill="#111315"/><circle cx="236" cy="175" r="2.200" fill="#D52B38"/>
+<path d="M110 121H292L290 134Q200 127 110 132Z" fill="#08090a" opacity=".55"/>
+<path d="M94 118Q98 97 126 97H296Q315 100 318 118L314 125Q300 114 280 115H94Z" fill="url(#cHood)"/>
+<path d="M101 108Q108 99 126 99H294Q308 101 314 111" stroke="#A6A6A6" stroke-opacity=".75"/>
+<path d="M150 106H262" stroke="#25282D" stroke-width="2"/>
+<!-- lens -->
+<ellipse cx="281" cy="151" rx="23" ry="40" fill="url(#cMetal)" stroke="#80858d" stroke-width="1.500"/>
+<ellipse cx="286" cy="151" rx="20" ry="36" fill="#0b0c0e" stroke="#454a53" stroke-width="2"/>
+<ellipse cx="288" cy="151" rx="15" ry="27" fill="#15171a" stroke="#2b2f35" stroke-width="4"/>
+<ellipse cx="289" cy="151" rx="11" ry="20" fill="url(#cGlass)" stroke="#B51F2A" stroke-width="1.500"/>
+<ellipse cx="290" cy="151" rx="5" ry="9" fill="#050607" stroke="#59606a" stroke-width=".8"/>
+<path d="M283 144Q284 136 290 134" stroke="#F5F5F5" stroke-width="2" opacity=".75"/>
+<circle cx="294" cy="161" r="1.500" fill="#F5F5F5" opacity=".55"/>
+<g fill="#7a2a31"><circle cx="286" cy="119.500" r="1.700"/><circle cx="286" cy="182.500" r="1.700"/><circle cx="271" cy="135" r="1.500"/><circle cx="271" cy="167" r="1.500"/><circle cx="301" cy="135" r="1.500"/><circle cx="301" cy="167" r="1.500"/></g>
+</g>
+<!-- pivot joint -->
+<circle cx="162" cy="201" r="18" fill="url(#cMetal)" stroke="#737a84"/>
+<circle cx="162" cy="201" r="9" fill="#15171a" stroke="#454a53" stroke-width="2"/>
+<path d="M158 201h8" stroke="#A6A6A6" stroke-width="1.500"/>
+</g>
+</symbol>
+<defs>
+<radialGradient id="cHalo"><stop stop-color="#25282D"/><stop offset=".6" stop-color="#25282D" stop-opacity=".45"/><stop offset="1" stop-color="#25282D" stop-opacity="0"/></radialGradient>
+<linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#59606a"/><stop offset=".22" stop-color="#3b4048"/><stop offset=".7" stop-color="#25282D"/><stop offset="1" stop-color="#111315"/></linearGradient>
+<linearGradient id="cHood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#737a84"/><stop offset=".35" stop-color="#454a53"/><stop offset="1" stop-color="#25282D"/></linearGradient>
+<linearGradient id="cMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#545a63"/><stop offset=".5" stop-color="#2b2f35"/><stop offset="1" stop-color="#15171a"/></linearGradient>
+<radialGradient id="cGlass" cx=".4" cy=".35" r=".75"><stop stop-color="#3a2a33"/><stop offset=".45" stop-color="#15171d"/><stop offset="1" stop-color="#050607"/></radialGradient>
+<linearGradient id="cBeam" gradientUnits="userSpaceOnUse" x1="285" y1="170" x2="392" y2="188"><stop stop-color="#D52B38" stop-opacity=".22"/><stop offset="1" stop-color="#B51F2A" stop-opacity="0"/></linearGradient>
+<filter id="cSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g fill="none" stroke="none" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="200" cy="170" rx="200" ry="170" fill="url(#cHalo)"/>
+<!-- coverage arcs and light -->
+<path d="M282 160L400 150V300L278 190Z" fill="url(#cBeam)"/>
+<g stroke="#A6A6A6" stroke-width=".8">
+<path d="M322 111A72 72 0 0 1 331 227" opacity=".3"/>
+<path d="M338 87A101 101 0 0 1 351 249" opacity=".18"/>
+<path d="M338 87l7-4M384 171h8M351 249l7 5" opacity=".35"/>
+<path d="M28 58V36H50M372 308V326H354" opacity=".3"/>
+</g>
+<!-- shadow on the wall -->
+<g filter="url(#cSoft)" fill="#08090a" opacity=".75"><rect x="100" y="142" width="200" height="82" rx="30" transform="rotate(12 200 180)"/><path d="M60 290H125Q180 290 180 220H155Q155 265 110 265H60Z"/></g>
+<!-- wall plate, cable and arm -->
+<rect x="34" y="220" width="28" height="94" rx="8" fill="url(#cMetal)" stroke="#656c76"/>
+<g fill="#111315" stroke="#80858d"><circle cx="48" cy="233" r="3.5"/><circle cx="48" cy="301" r="3.5"/></g>
+<path d="M60 286C100 312 150 296 140 246S105 180 108 150" stroke="#08090a" stroke-width="6"/>
+<path d="M60 264H112Q162 264 162 200" stroke="#656c76" stroke-width="25" stroke-linecap="butt"/>
+<path d="M60 264H112Q162 264 162 200" stroke="#2b2f35" stroke-width="22" stroke-linecap="butt"/>
+<path d="M62 257H110Q154 256 154 205" stroke="#59606a" stroke-width="3"/>
+<rect x="58" y="248" width="12" height="32" rx="4" fill="url(#cMetal)" stroke="#656c76"/>
+<!-- camera head -->
+<g transform="rotate(12 190 150)">
+<rect x="92" y="117" width="30" height="68" rx="13" fill="url(#cMetal)" stroke="#59606a"/>
+<path d="M108 112H284V190H122Q108 190 108 174Z" fill="url(#cBody)"/>
+<path d="M124 188H280" stroke="#B51F2A" stroke-opacity=".45" stroke-width="1.5"/>
+<path d="M138 114V189M250 114V189" stroke="#0b0c0e" stroke-width="2"/>
+<path d="M140.500 116V187M252.500 116V187" stroke="#656c76" stroke-opacity=".5"/>
+<path d="M116 137v34M123 137v34M130 137v34" stroke="#0e1012" stroke-width="2.500"/>
+<path d="M160 164H226" stroke="#111315" stroke-width="7"/><path d="M160 169H226" stroke="#59606a"/>
+<circle cx="236" cy="175" r="5" fill="#111315"/><circle cx="236" cy="175" r="2.200" fill="#D52B38"/>
+<path d="M110 121H292L290 134Q200 127 110 132Z" fill="#08090a" opacity=".55"/>
+<path d="M94 118Q98 97 126 97H296Q315 100 318 118L314 125Q300 114 280 115H94Z" fill="url(#cHood)"/>
+<path d="M101 108Q108 99 126 99H294Q308 101 314 111" stroke="#A6A6A6" stroke-opacity=".75"/>
+<path d="M150 106H262" stroke="#25282D" stroke-width="2"/>
+<!-- lens -->
+<ellipse cx="281" cy="151" rx="23" ry="40" fill="url(#cMetal)" stroke="#80858d" stroke-width="1.500"/>
+<ellipse cx="286" cy="151" rx="20" ry="36" fill="#0b0c0e" stroke="#454a53" stroke-width="2"/>
+<ellipse cx="288" cy="151" rx="15" ry="27" fill="#15171a" stroke="#2b2f35" stroke-width="4"/>
+<ellipse cx="289" cy="151" rx="11" ry="20" fill="url(#cGlass)" stroke="#B51F2A" stroke-width="1.500"/>
+<ellipse cx="290" cy="151" rx="5" ry="9" fill="#050607" stroke="#59606a" stroke-width=".8"/>
+<path d="M283 144Q284 136 290 134" stroke="#F5F5F5" stroke-width="2" opacity=".75"/>
+<circle cx="294" cy="161" r="1.500" fill="#F5F5F5" opacity=".55"/>
+<g fill="#7a2a31"><circle cx="286" cy="119.500" r="1.700"/><circle cx="286" cy="182.500" r="1.700"/><circle cx="271" cy="135" r="1.500"/><circle cx="271" cy="167" r="1.500"/><circle cx="301" cy="135" r="1.500"/><circle cx="301" cy="167" r="1.500"/></g>
+</g>
+<!-- pivot joint -->
+<circle cx="162" cy="201" r="18" fill="url(#cMetal)" stroke="#737a84"/>
+<circle cx="162" cy="201" r="9" fill="#15171a" stroke="#454a53" stroke-width="2"/>
+<path d="M158 201h8" stroke="#A6A6A6" stroke-width="1.500"/>
+</g>
+</symbol>
+  <symbol id="i-stream" viewBox="0 0 120 90">
+    <rect x="14" y="14" width="92" height="62" rx="8" stroke="#565b63"/>
+    <path d="M4 16V8Q4 4 8 4H18M102 4H112Q116 4 116 8V16M116 74V82Q116 86 112 86H102M18 86H8Q4 86 4 82V74" stroke="#B51F2A"/>
+    <rect x="36" y="32" width="34" height="26" rx="5"/>
+    <path d="M70 40L84 33V57L70 50"/>
+    <circle cx="49" cy="45" r="6"/>
+  </symbol>
+</svg>
+
+<section class="auth screen" id="login">
+  <aside><svg class="cam" aria-hidden="true"><use href="#i-camera"/></svg><h1>CV Based Smart<br>Security System</h1><p>Secure · Monitor · Alert</p></aside>
+  <form id="loginForm" novalidate>
+    <h2>Welcome Back</h2><p class="muted">Log in to continue</p>
+    <label>User ID<input name="userId" autocomplete="username"></label>
+    <label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password"><button type="button" class="eye">Show</button></span></label>
+    <p class="error" role="alert"></p>
+    <button class="btn primary">Login</button>
+    <p class="muted">Don't have an account? <button type="button" class="link" data-go="register">Register</button></p>
+    <p class="note">Prototype: any non-empty values open the demo.</p>
+  </form>
+</section>
+
+<section class="auth screen" id="register" hidden>
+  <aside><svg class="cam" aria-hidden="true"><use href="#i-camera"/></svg><h1>CV Based Smart<br>Security System</h1><p>Secure · Monitor · Alert</p></aside>
+  <form id="registerForm" novalidate>
+    <h2>Create Account</h2>
+    <label>Full Name<input name="fullName"></label>
+    <label>Email Address<input name="email" type="email"></label>
+    <label>User ID<input name="userId"></label>
+    <label>Password<span class="pw"><input name="password" type="password" autocomplete="new-password"><button type="button" class="eye">Show</button></span></label>
+    <label>Confirm Password<span class="pw"><input name="confirm" type="password" autocomplete="new-password"><button type="button" class="eye">Show</button></span></label>
+    <p class="error" role="alert"></p>
+    <button class="btn primary">Register</button>
+    <button type="button" class="btn" data-go="login">Back to Login</button>
+  </form>
+</section>
+
+<div id="shell" hidden>
+  <nav id="nav" aria-label="Main"></nav>
+  <main>
+
+  <section class="screen" id="dashboard">
+    <h2>Dashboard</h2><p class="muted">Demonstration data</p>
+    <div class="grid four" id="stats"></div>
+    <div class="grid split">
+      <div class="card"><h3>Recent Alerts</h3><div id="recent"></div></div>
+      <div class="card status"><h3>Monitoring Status</h3><svg><use href="#i-shield"/></svg><p class="monState"></p><p class="muted">Camera CAM-01: not connected</p></div>
+    </div>
+    <div class="actions"><button class="btn primary" data-go="live">Open Live Monitoring</button><button class="btn" data-go="register-record">Add Watchlist Record</button><button class="btn" data-go="history">View Alert History</button></div>
+  </section>
+
+  <section class="screen" id="live" hidden>
+    <h2>Live Monitoring</h2>
+    <div class="grid split">
+      <div id="videoFeed" class="video"><svg aria-hidden="true"><use href="#i-stream"/></svg><p>Remote camera stream will appear here</p></div>
+      <dl class="card facts"><dt>Camera ID</dt><dd>CAM-01</dd><dt>Camera connection</dt><dd>Not connected</dd><dt>Face detection</dt><dd>Awaiting backend</dd><dt>Monitoring</dt><dd class="monState"></dd></dl>
+    </div>
+    <div class="actions"><button class="btn primary" id="start">Start Monitoring</button><button class="btn" id="stop">Stop Monitoring</button><button class="btn" data-go="dashboard">Back to Dashboard</button></div>
+  </section>
+
+  <section class="screen" id="register-record" hidden>
+    <h2 id="recordTitle">Watchlist Registration</h2>
+    <form id="recordForm" class="card grid photoform" novalidate>
+      <div><div class="preview" id="preview"><svg><use href="#i-person"/></svg></div><label>Upload Photo<input type="file" id="photo" accept="image/*"></label></div>
+      <div>
+        <label>Record ID<input name="id" readonly></label>
+        <label>Person's Name<input name="name"></label>
+        <label>Additional Details<textarea name="details" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox" name="consent"> This person has consented to this authorised demonstration record.</label>
+        <p class="error" role="alert"></p>
+        <div class="actions"><button class="btn primary">Save</button><button type="button" class="btn" data-go="watchlist">Cancel</button></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="screen" id="watchlist" hidden>
+    <h2>Watchlist Management</h2>
+    <input type="search" id="watchSearch" placeholder="Search by name or record ID" aria-label="Search watchlist">
+    <div class="card table"><table><thead><tr><th>Record ID<th>Name<th>Photo<th>Actions</thead><tbody id="watchRows"></tbody></table></div>
+  </section>
+
+  <section class="screen" id="history" hidden>
+    <h2>Alert History</h2>
+    <div class="filters"><input type="search" id="alertSearch" placeholder="Search alert, record, camera or status" aria-label="Search alerts"><input type="date" id="alertDate" aria-label="Filter by date"></div>
+    <div class="card table"><table><thead><tr><th>Alert ID<th>Record ID<th>Date and Time<th>Camera ID<th>Status<th>Action</thead><tbody id="alertRows"></tbody></table></div>
+  </section>
+
+  <section class="screen" id="verify" hidden>
+    <h2>Match Verification</h2>
+    <div class="grid split">
+      <div class="card compare">
+        <figure><div class="preview"><svg><use href="#i-person"/></svg></div><figcaption>Captured face (placeholder)</figcaption></figure>
+        <span>↔</span>
+        <figure><div class="preview" id="refPhoto"></div><figcaption>Watchlist reference</figcaption></figure>
+      </div>
+      <div class="card"><dl class="facts" id="matchFacts"></dl><p class="note">A similarity score is not proof of identity or wrongdoing. Review both images.</p>
+        <label>Remarks (required to reject)<textarea id="remarks" rows="3"></textarea></label><p class="error" id="verifyError" role="alert"></p></div>
+    </div>
+    <div class="actions"><button class="btn success" data-decide="Verified">Verify Match</button><button class="btn primary" data-decide="Rejected">Reject Match</button><button class="btn" data-go="history">Back to Alert History</button></div>
+  </section>
+
+  <section class="screen" id="activity" hidden>
+    <h2>Activity Log</h2>
+    <input type="search" id="logSearch" placeholder="Search the log" aria-label="Search activity log">
+    <div class="card table"><table><thead><tr><th>Log ID<th>User ID<th>Activity<th>Date<th>Time<th>Status</thead><tbody id="logRows"></tbody></table></div>
+  </section>
+
+  <section class="screen" id="settings" hidden>
+    <h2>Settings</h2>
+    <form id="settingsForm">
+      <div class="grid three">
+        <fieldset class="card"><legend>Camera Settings</legend><label>Selected camera<select name="camera"><option>CAM-01</option><option>Webcam 1</option></select></label><label>Stream address<input name="address" placeholder="Set when backend is connected"></label><p class="muted">Status: Not connected</p></fieldset>
+        <fieldset class="card"><legend>Audio Alerts</legend><label class="check"><input type="checkbox" name="audio" checked> Enable audio alerts</label><label>Alert sound<select name="sound"><option>Default beep</option><option>Chime</option><option>Siren</option></select></label></fieldset>
+        <fieldset class="card"><legend>Detection Settings</legend><label>Similarity threshold: <output id="thresholdOut">70%</output><input type="range" name="threshold" id="threshold" min="0" max="100" value="70"></label></fieldset>
+        <fieldset class="card"><legend>Application Preferences</legend><label class="check"><input type="checkbox" name="startDashboard" checked> Start with Dashboard</label><label class="check"><input type="checkbox" name="confirmLogout" checked> Confirm before logout</label></fieldset>
+      </div>
+      <button class="btn primary">Save Settings</button>
+    </form>
+  </section>
+  </main>
+</div>
+
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
