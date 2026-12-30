@@ -29,8 +29,19 @@ const photo = (r, cls) => r && r.photo ? `<img class="${cls}" src="${r.photo}" a
 const person = id => data.watch.find(r => r.id === id);
 const nameOf = id => person(id)?.name || 'Record deleted';
 
-// Backend hook: connect these events through Qt WebChannel later.
-function emit(name, detail = {}) { document.dispatchEvent(new CustomEvent('app:' + name, {detail})); }
+// Connect JavaScript with the Python backend.
+let backend = null;
+
+if (typeof QWebChannel !== 'undefined' && typeof qt !== 'undefined') {
+  new QWebChannel(qt.webChannelTransport, channel => {
+    backend = channel.objects.backend;
+    console.log('Python backend connected successfully.');
+  });
+}
+
+function emit(name, detail = {}) {
+  document.dispatchEvent(new CustomEvent('app:' + name, {detail}));
+}
 
 let user = 'demo_user', monitoring = false, editing = null, current = 'A-001', newPhoto = '', nextId = 4, timer;
 
@@ -157,22 +168,88 @@ function onSubmit(selector, handler) {
 }
 const fail = (form, message) => form.querySelector('.error').textContent = message;
 
+// Login using the SQLite database.
 onSubmit('#loginForm', (f, v) => {
-  if (!v.userId.trim() || !v.password) return fail(f, 'Enter your User ID and password.');
-  user = v.userId.trim();
-  $('#userChip').textContent = user;
-  f.reset();
-  log('Logged in (demo)');
-  go($('[name=startDashboard]').checked ? 'dashboard' : 'live');
+
+  if (!v.userId.trim() || !v.password) {
+    return fail(f, 'Enter your User ID and password.');
+  }
+
+  if (!backend) {
+    return fail(f, 'Backend is not ready. Please try again.');
+  }
+
+  const submitButton = f.querySelector('[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+
+  backend.loginUser(v.userId.trim(), v.password, response => {
+
+    if (submitButton) submitButton.disabled = false;
+
+    const result = JSON.parse(response);
+
+    if (!result.success) {
+      return fail(f, result.message);
+    }
+
+    user = result.user_id;
+    $('#userChip').textContent = result.full_name;
+
+    f.reset();
+    log('Logged in successfully');
+
+    go($('[name=startDashboard]').checked ? 'dashboard' : 'live');
+
+    toast('Login successful.');
+  });
 });
 
+
+// Register using the SQLite database.
 onSubmit('#registerForm', (f, v) => {
-  if (Object.values(v).some(x => !x.trim())) return fail(f, 'Fill in every field.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return fail(f, 'Enter a valid email address.');
-  if (v.password !== v.confirm) return fail(f, 'Passwords do not match.');
-  f.reset(); // Passwords are never stored.
-  go('login');
-  toast('Form checked. No account is created until the backend is connected.');
+
+  const fullName = v.fullName || v.name || '';
+
+  if (!fullName.trim() || !v.email.trim() ||
+      !v.userId.trim() || !v.password || !v.confirm) {
+    return fail(f, 'Fill in every field.');
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) {
+    return fail(f, 'Enter a valid email address.');
+  }
+
+  if (v.password !== v.confirm) {
+    return fail(f, 'Passwords do not match.');
+  }
+
+  if (!backend) {
+    return fail(f, 'Backend is not ready. Please try again.');
+  }
+
+  const submitButton = f.querySelector('[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+
+  backend.registerUser(
+    fullName.trim(),
+    v.email.trim(),
+    v.userId.trim(),
+    v.password,
+    response => {
+
+      if (submitButton) submitButton.disabled = false;
+
+      const result = JSON.parse(response);
+
+      if (!result.success) {
+        return fail(f, result.message);
+      }
+
+      f.reset();
+      go('login');
+      toast('Registration successful. Please log in.');
+    }
+  );
 });
 
 onSubmit('#recordForm', (f, v) => {
