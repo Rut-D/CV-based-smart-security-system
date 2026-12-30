@@ -2,11 +2,8 @@
 // Demonstration data only. Replace with data from the Python backend.
 const data = {
   users: 12,
-  watch: [
-    {id:'W001', name:'Demo Person A', details:'Consented volunteer', photo:''},
-    {id:'W002', name:'Demo Person B', details:'Consented volunteer', photo:''},
-    {id:'W003', name:'Demo Person C', details:'Consented volunteer', photo:''}
-  ],
+  watch: [],
+    
   alerts: [
     {id:'A-001', record:'W001', date:'2026-12-12', time:'15:24', camera:'CAM-01', score:92.5, status:'Pending', ack:false},
     {id:'A-002', record:'W003', date:'2026-12-12', time:'13:15', camera:'CAM-01', score:84.1, status:'Verified', ack:true},
@@ -60,7 +57,34 @@ function log(text) {
   data.logs.unshift([`L-${String(data.logs.length + 1).padStart(3,'0')}`, user, text,
     `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`, `${pad(now.getHours())}:${pad(now.getMinutes())}`, 'Success']);
 }
+function loadWatchlist(callback) {
+  if (!backend) {
+    console.error('Backend is not connected.');
+    toast('Backend is not connected.');
+    return;
+  }
 
+  backend.getWatchlist(response => {
+    try {
+      const records = JSON.parse(response);
+
+      data.watch = records.map(r => ({
+        id: r.id,
+        name: r.full_name,
+        details: r.description || '',
+        photo: r.reference_image_path || ''
+      }));
+
+      render();
+
+      if (callback) callback();
+
+    } catch (error) {
+      console.error('Watchlist loading failed:', error);
+      toast('Unable to load watchlist.');
+    }
+  });
+}
 function go(id) {
   const auth = id === 'login' || id === 'register';
   $('#shell').hidden = $('#userChip').hidden = auth;
@@ -70,7 +94,10 @@ function go(id) {
     const active = b.dataset.go === (id === 'verify' ? 'history' : id);
     active ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current');
   });
+
   if (id === 'register-record') fillRecord();
+  if (id === 'watchlist') loadWatchlist();
+
   render();
 }
 
@@ -87,7 +114,28 @@ function render() {
   $('.status').classList.toggle('on', monitoring);
   $('#start').disabled = monitoring;
   $('#stop').disabled = !monitoring;
+  function loadWatchlist(callback) {
+  if (!backend) {
+    console.error('Backend is not connected.');
+    toast('Backend is not connected.');
+    return;
+  }
 
+  backend.getWatchlist(response => {
+    const records = JSON.parse(response);
+
+    data.watch = records.map(r => ({
+      id: r.id,
+      name: r.full_name,
+      details: r.description || '',
+      photo: r.reference_image_path || ''
+    }));
+
+    render();
+
+    if (callback) callback();
+  });
+}
   const q = $('#watchSearch').value.toLowerCase();
   rows('#watchRows', data.watch.filter(r => (r.id + ' ' + r.name).toLowerCase().includes(q)).map(r =>
     `<tr><td>${r.id}<td>${esc(r.name)}<td>${photo(r,'thumb')}<td>${button('View','view',r.id)}${button('Edit','edit',r.id)}${button('Delete','delete',r.id,'primary')}</tr>`).join(''), 4);
@@ -144,16 +192,22 @@ function decide(status) {
 }
 
 function fillRecord() {
-  const f = $('#recordForm'), r = editing && person(editing);
+  const f = $('#recordForm');
+  const r = editing && person(editing);
+
   f.reset();
+
   newPhoto = r ? r.photo : '';
-  f.elements.id.value = r ? r.id : 'W' + String(nextId).padStart(3,'0');
+
+  f.elements.id.value = r ? r.id : '';
   f.elements.name.value = r ? r.name : '';
   f.elements.details.value = r ? r.details : '';
-  $('#recordTitle').textContent = r ? 'Edit Watchlist Record' : 'Watchlist Registration';
+
+  $('#recordTitle').textContent =
+    r ? 'Edit Watchlist Record' : 'Watchlist Registration';
+
   $('#preview').innerHTML = photo(r, '');
 }
-
 $('#photo').onchange = e => {
   const file = e.target.files[0], form = $('#recordForm'), error = form.querySelector('.error');
   if (!file) return;
@@ -253,17 +307,74 @@ onSubmit('#registerForm', (f, v) => {
 });
 
 onSubmit('#recordForm', (f, v) => {
-  if (!v.name.trim() || !v.details.trim()) return fail(f, 'Enter the name and additional details.');
-  if (!newPhoto) return fail(f, 'Select a photo.');
-  if (!v.consent) return fail(f, 'Confirm consent before saving.');
-  const record = {id:v.id, name:v.name.trim(), details:v.details.trim(), photo:newPhoto};
-  if (editing) Object.assign(person(editing), record);
-  else { data.watch.push(record); nextId++; }
-  log(`${editing ? 'Updated' : 'Added'} watchlist record ${record.id}`);
-  emit('save-record', record);
-  editing = null;
-  go('watchlist');
-  toast('Record saved for this demo session.');
+
+  if (!v.name.trim() || !v.details.trim())
+    return fail(f, 'Enter the name and additional details.');
+
+  if (!newPhoto)
+    return fail(f, 'Select a photo.');
+
+  if (!v.consent)
+    return fail(f, 'Confirm consent before saving.');
+
+  if (!backend)
+    return fail(f, 'Backend is not connected.');
+
+  const submitButton = f.querySelector('[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+
+  const finish = () => {
+    if (submitButton) submitButton.disabled = false;
+  };
+
+  if (editing) {
+
+    backend.updateWatchlistRecord(
+      editing,
+      v.name.trim(),
+      newPhoto,
+      v.details.trim(),
+      success => {
+
+        finish();
+
+        if (!success)
+          return fail(f, 'Unable to update record.');
+
+        log('Updated watchlist record ' + editing);
+        editing = null;
+
+        loadWatchlist(() => {
+          go('watchlist');
+          toast('Watchlist record updated successfully.');
+        });
+      }
+    );
+
+  } else {
+
+    backend.addWatchlistRecord(
+      v.name.trim(),
+      newPhoto,
+      v.details.trim(),
+      response => {
+
+        finish();
+
+        const result = JSON.parse(response);
+
+        if (!result.success)
+          return fail(f, result.message);
+
+        log('Added watchlist record ' + result.id);
+
+        loadWatchlist(() => {
+          go('watchlist');
+          toast('Watchlist record added successfully.');
+        });
+      }
+    );
+  }
 });
 
 onSubmit('#settingsForm', (f, v) => { emit('save-settings', v); log('Saved settings'); render(); toast('Settings applied for this session.'); });
@@ -277,10 +388,28 @@ document.addEventListener('click', e => {
   if (act === 'verify') openVerify(id);
   if (act === 'view') { const r = person(id); modal('Watchlist Record', `<div class="preview">${photo(r,'')}</div><dl class="facts">${facts([['Record ID',r.id],['Name',r.name],['Details',r.details]])}</dl>`); }
   if (act === 'edit') { go('register-record'); editing = id; fillRecord(); }
-  if (act === 'delete') modal('Delete record?', `<p>${id}: ${esc(nameOf(id))} will be removed from this demo session.</p>`, 'Delete', () => {
-    data.watch = data.watch.filter(r => r.id !== id);
-    log('Deleted watchlist record ' + id); emit('delete-record', {id}); render(); toast('Record deleted.');
-  });
+  if (act === 'delete') {
+  modal(
+    'Delete record?',
+    `<p>${id}: ${esc(nameOf(id))} will be permanently removed.</p>`,
+    'Delete',
+    () => {
+      backend.deleteWatchlistRecord(id, success => {
+
+        if (!success) {
+          toast('Unable to delete record.');
+          return;
+        }
+
+        log('Deleted watchlist record ' + id);
+
+        loadWatchlist(() => {
+          toast('Watchlist record deleted.');
+        });
+      });
+    }
+  );
+}
   if (status) decide(status);
   if (win) emit('window', {action:win});
   if (b.classList.contains('eye')) {

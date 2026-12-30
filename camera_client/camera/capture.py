@@ -20,6 +20,7 @@ class CameraCapture:
 
         width = self.camera.get(cv2.CAP_PROP_FRAME_WIDTH)
         height = self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        print(f"Actual Camera Resolution: {int(width)} x {int(height)}")
 
         print(f"Camera Resolution: {int(width)} x {int(height)}")
 
@@ -52,13 +53,13 @@ if __name__ == "__main__":
     window_name = "CV Based Smart Security System"
 
     cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
-
-    # Open preview in fullscreen
     cv2.setWindowProperty(
         window_name,
         cv2.WND_PROP_FULLSCREEN,
         cv2.WINDOW_FULLSCREEN
-    )
+)
+
+    cv2.waitKey(500)
 
     try:
         print("HD Camera Started!")
@@ -77,6 +78,7 @@ if __name__ == "__main__":
             )
 
             cv2.imshow(window_name, frame)
+            cv2.waitKey(1)
 
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break

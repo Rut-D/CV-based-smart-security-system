@@ -200,12 +200,15 @@
     <form id="recordForm" class="card grid photoform" novalidate>
       <div><div class="preview" id="preview"><svg><use href="#i-person"/></svg></div><label>Upload Photo<input type="file" id="photo" accept="image/*"></label></div>
       <div>
-        <label>Record ID<input name="id" readonly></label>
+        <label>Record ID (Auto-generated)<input name="id" readonly placeholder="Generated after saving"></label>
         <label>Person's Name<input name="name"></label>
         <label>Additional Details<textarea name="details" rows="3"></textarea></label>
         <label class="check"><input type="checkbox" name="consent"> This person has consented to this authorised demonstration record.</label>
         <p class="error" role="alert"></p>
-        <div class="actions"><button class="btn primary">Save</button><button type="button" class="btn" data-go="watchlist">Cancel</button></div>
+        <div class="actions">
+  <button type="submit" class="btn primary">Save</button>
+  <button type="button" class="btn" data-go="watchlist">Cancel</button>
+</div>
       </div>
     </form>
   </section>
